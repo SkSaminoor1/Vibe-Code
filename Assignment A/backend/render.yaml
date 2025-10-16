@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: upi-payment-backend
+    env: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://your-frontend-url.vercel.app
+      - key: MERCHANT_VPA
+        value: merchant@upi
+      - key: MERCHANT_NAME
+        value: MerchantName
